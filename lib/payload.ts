@@ -3,11 +3,7 @@ import "server-only";
 import config from "@payload-config";
 import { getPayload, type Payload } from "payload";
 
-let cached: Promise<Payload> | null = null;
-
+/** `getPayload` caches the instance itself and retries after a failed connection. */
 export function getPayloadClient(): Promise<Payload> {
-  if (!cached) {
-    cached = getPayload({ config });
-  }
-  return cached;
+  return getPayload({ config });
 }
