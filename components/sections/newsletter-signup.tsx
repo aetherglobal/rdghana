@@ -28,7 +28,7 @@ export function NewsletterSignup({
     }
     setStatus("submitting");
     try {
-      const res = await fetch("/api/newsletter-subscribers", {
+      const res = await fetch("/api/newsletter-subscribers/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, consent: agreed }),

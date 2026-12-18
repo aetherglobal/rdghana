@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 
-const revalidate = async (slug?: string): Promise<void> => {
+const revalidate = async (...slugs: (string | undefined)[]): Promise<void> => {
   try {
     const { revalidatePath } = await import("next/cache");
     revalidatePath("/");
@@ -9,7 +9,7 @@ const revalidate = async (slug?: string): Promise<void> => {
     revalidatePath("/news/newsroom");
     revalidatePath("/news/media-clippings");
     revalidatePath("/news/important-notice");
-    if (slug) revalidatePath(`/news/blogs/${slug}`);
+    for (const slug of new Set(slugs)) if (slug) revalidatePath(`/news/blogs/${slug}`);
   } catch {}
 };
 
@@ -25,7 +25,7 @@ export const Articles: CollectionConfig = {
     group: "Content",
   },
   hooks: {
-    afterChange: [({ doc }) => revalidate(doc?.slug)],
+    afterChange: [({ doc, previousDoc }) => revalidate(doc?.slug, previousDoc?.slug)],
     afterDelete: [({ doc }) => revalidate(doc?.slug)],
   },
   fields: [
