@@ -11,7 +11,7 @@ A vacancy is listed publicly only when **all** of these are true:
 - its **Application Deadline** has not passed — it stays listed until the end of the deadline day, Ghana time
 - it has a **Job Description PDF** attached
 
-Draft, Closed and Archived vacancies never appear on the site but remain in the admin. Saving a vacancy updates the site immediately; scheduled publication dates and expired deadlines take effect within an hour.
+Draft, Closed and Archived vacancies never appear on the site or through its public API but remain in the admin. Their job description PDFs are also hidden from visitors, so links to a closed vacancy's PDF stop working. Saving a vacancy updates the site immediately; scheduled publication dates and expired deadlines take effect within an hour.
 
 Order on the page: **Featured** vacancies first, then **Display Order** (lower numbers first), then newest publication date.
 
