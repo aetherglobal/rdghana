@@ -42,13 +42,9 @@ const dbPush = process.env.NODE_ENV !== "production";
 // SSL: Neon validates against the public trust store via the connection string's
 // sslmode. Amazon RDS presents a CA that isn't in Node's default store — supply that
 // CA as inline PEM text in DATABASE_CA (a file path won't work: serverless file
-// tracing can't follow it), or set DATABASE_SSL_NO_VERIFY=true to skip verification.
+// tracing can't follow it).
 const dbCa = process.env.DATABASE_CA || undefined;
-const dbSsl = dbCa
-  ? { ca: dbCa }
-  : process.env.DATABASE_SSL_NO_VERIFY === "true"
-    ? { rejectUnauthorized: false }
-    : undefined;
+const dbSsl = dbCa ? { ca: dbCa } : undefined;
 
 export default buildConfig({
   admin: {
