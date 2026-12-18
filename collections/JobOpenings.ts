@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { accraDay } from "@/lib/careers-rules";
+import { accraDay, listedWhere } from "@/lib/careers-rules";
 
 const revalidate = async (): Promise<void> => {
   try {
@@ -19,7 +19,7 @@ export const JobOpenings: CollectionConfig = {
   slug: "job-openings",
   labels: { singular: "Job Opening", plural: "Job Openings" },
   access: {
-    read: () => true,
+    read: ({ req }) => Boolean(req.user) || listedWhere(new Date()),
   },
   admin: {
     useAsTitle: "title",
